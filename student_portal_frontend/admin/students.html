@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Students - Smart Campus</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <h2>Smart Campus</h2>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item" id="nav-dashboard">Dashboard</a>
+        <a href="students.html" class="menu-item active" id="nav-students">Students</a>
+        <a href="faculty.html" class="menu-item" id="nav-faculty">Faculty</a>
+        <a href="courses.html" class="menu-item" id="nav-courses">Courses</a>
+        <a href="enrollments.html" class="menu-item" id="nav-enrollments">Enrollments</a>
+        <a href="attendance-report.html" class="menu-item" id="nav-attendance">Attendance Report</a>
+        <a href="marks-report.html" class="menu-item" id="nav-marks">Marks Report</a>
+        <a href="notices.html" class="menu-item" id="nav-notices">Notices</a>
+      </div>
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-button">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <div class="top-bar">
+        <div><span class="muted-text">ADMINISTRATIVE PORTAL</span></div>
+        <div id="user-info" class="muted-text">Logged in: --</div>
+      </div>
+
+      <div class="page-content">
+        <div class="action-header">
+          <h1>Students Administration</h1>
+          <button class="btn btn-primary" id="add-student-btn">Add New Student</button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="filter-dept">Department</label>
+            <select id="filter-dept">
+              <option value="">All Departments</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Electrical Engineering">Electrical Engineering</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-year">Year of Study</label>
+            <select id="filter-year">
+              <option value="">All Years</option>
+              <option value="1">1st Year</option>
+              <option value="2">2nd Year</option>
+              <option value="3">3rd Year</option>
+              <option value="4">4th Year</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-sem">Semester</label>
+            <select id="filter-sem">
+              <option value="">All Semesters</option>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-section">Section</label>
+            <input type="text" id="filter-section" placeholder="e.g. A" style="width: 80px;">
+          </div>
+          <button class="btn btn-secondary" id="apply-filters-btn" style="height: 38px;">Apply</button>
+          <button class="btn btn-secondary" id="clear-filters-btn" style="height: 38px;">Clear</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Sem</th>
+                <th>Sec</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="students-table-body">
+              <tr>
+                <td colspan="9" class="list-empty">Loading students list...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container">
+          <div id="pagination-info">Showing page -- of --</div>
+          <div class="pagination-controls">
+            <button class="btn btn-secondary btn-sm" id="prev-page-btn">Previous</button>
+            <button class="btn btn-secondary btn-sm" id="next-page-btn">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Add/Edit Modal -->
+  <div class="modal" id="student-modal">
+    <div class="modal-content" style="max-width: 700px;">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Student</h3>
+        <button class="close-btn" id="close-modal-btn">&times;</button>
+      </div>
+      <form id="student-form">
+        <input type="hidden" id="student-id">
+        
+        <!-- Account Info (For Create Only) -->
+        <div id="account-info-section">
+          <h4 style="font-family: var(--font-sans); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-color); margin-bottom: 1rem;">User Account</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" class="form-control" placeholder="email@campus.com" required>
+              <div class="validation-error" id="err-email"></div>
+            </div>
+            <div class="form-group">
+              <label for="password">Password *</label>
+              <input type="password" id="password" class="form-control" placeholder="Min 6 characters" required>
+              <div class="validation-error" id="err-password"></div>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="font-family: var(--font-sans); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-color); margin-bottom: 1rem; margin-top: 1rem;">Profile Details</h4>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="full_name">Full Name *</label>
+            <input type="text" id="full_name" class="form-control" required>
+            <div class="validation-error" id="err-full_name"></div>
+          </div>
+          <div class="form-group">
+            <label for="student_code">Student Code *</label>
+            <input type="text" id="student_code" class="form-control" placeholder="STUxxx" required>
+            <div class="validation-error" id="err-student_code"></div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" class="form-control">
+            <div class="validation-error" id="err-phone"></div>
+          </div>
+          <div class="form-group">
+            <label for="gender">Gender *</label>
+            <select id="gender" class="form-control" required>
+              <option value="MALE">Male</option>
+              <option value="FEMALE">Female</option>
+              <option value="OTHER">Other</option>
+            </select>
+            <div class="validation-error" id="err-gender"></div>
+          </div>
+          <div class="form-group">
+            <label for="date_of_birth">Date of Birth *</label>
+            <input type="date" id="date_of_birth" class="form-control" required>
+            <div class="validation-error" id="err-date_of_birth"></div>
+          </div>
+          <div class="form-group">
+            <label for="department">Department *</label>
+            <select id="department" class="form-control" required>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Electrical Engineering">Electrical Engineering</option>
+            </select>
+            <div class="validation-error" id="err-department"></div>
+          </div>
+          <div class="form-group">
+            <label for="year_of_study">Year of Study *</label>
+            <input type="number" id="year_of_study" class="form-control" min="1" max="4" required>
+            <div class="validation-error" id="err-year_of_study"></div>
+          </div>
+          <div class="form-group">
+            <label for="semester">Semester *</label>
+            <input type="number" id="semester" class="form-control" min="1" max="8" required>
+            <div class="validation-error" id="err-semester"></div>
+          </div>
+          <div class="form-group">
+            <label for="section">Section *</label>
+            <input type="text" id="section" class="form-control" placeholder="e.g. A" required>
+            <div class="validation-error" id="err-section"></div>
+          </div>
+          <div class="form-group">
+            <label for="admission_date">Admission Date *</label>
+            <input type="date" id="admission_date" class="form-control" required>
+            <div class="validation-error" id="err-admission_date"></div>
+          </div>
+          <div class="form-group">
+            <label for="guardian_name">Guardian Name</label>
+            <input type="text" id="guardian_name" class="form-control">
+            <div class="validation-error" id="err-guardian_name"></div>
+          </div>
+          <div class="form-group">
+            <label for="guardian_phone">Guardian Phone</label>
+            <input type="text" id="guardian_phone" class="form-control">
+            <div class="validation-error" id="err-guardian_phone"></div>
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label for="address">Address</label>
+            <input type="text" id="address" class="form-control">
+            <div class="validation-error" id="err-address"></div>
+          </div>
+          <div class="form-group" id="status-group" style="display:none;">
+            <label for="status">Academic Status</label>
+            <select id="status" class="form-control">
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+              <option value="GRADUATED">Graduated</option>
+            </select>
+            <div class="validation-error" id="err-status"></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-student-btn">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div id="global-spinner">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="students.js"></script>
+</body>
+</html>

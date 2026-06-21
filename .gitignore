@@ -1,0 +1,14 @@
+# Dependency folders
+node_modules/
+student_portal_backend/node_modules/
+student_portal_frontend/node_modules/
+
+# Local env files
+.env
+student_portal_backend/.env
+student_portal_backend/scratch/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+*.log

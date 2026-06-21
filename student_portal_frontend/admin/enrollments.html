@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Enrollments - Smart Campus</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <h2>Smart Campus</h2>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item" id="nav-dashboard">Dashboard</a>
+        <a href="students.html" class="menu-item" id="nav-students">Students</a>
+        <a href="faculty.html" class="menu-item" id="nav-faculty">Faculty</a>
+        <a href="courses.html" class="menu-item" id="nav-courses">Courses</a>
+        <a href="enrollments.html" class="menu-item active" id="nav-enrollments">Enrollments</a>
+        <a href="attendance-report.html" class="menu-item" id="nav-attendance">Attendance Report</a>
+        <a href="marks-report.html" class="menu-item" id="nav-marks">Marks Report</a>
+        <a href="notices.html" class="menu-item" id="nav-notices">Notices</a>
+      </div>
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-button">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <div class="top-bar">
+        <div><span class="muted-text">ADMINISTRATIVE PORTAL</span></div>
+        <div id="user-info" class="muted-text">Logged in: --</div>
+      </div>
+
+      <div class="page-content">
+        <div class="action-header">
+          <h1>Enrollments Management</h1>
+        </div>
+
+        <div class="dashboard-grid" style="grid-template-columns: 1fr 2fr;">
+          <!-- Left Panel: Enroll Student -->
+          <div class="dashboard-panel">
+            <h3>Enroll Student</h3>
+            <form id="enroll-form">
+              <div class="form-group">
+                <label for="enroll-student-select">Select Student *</label>
+                <select id="enroll-student-select" class="form-control" required>
+                  <option value="">Loading students...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="enroll-course-select">Select Course *</label>
+                <select id="enroll-course-select" class="form-control" required>
+                  <option value="">Loading courses...</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1.5rem;">Enroll Student</button>
+            </form>
+          </div>
+
+          <!-- Right Panel: View Course Rosters -->
+          <div class="dashboard-panel">
+            <h3>Course Roster & Drops</h3>
+            
+            <div style="display: flex; gap: 1rem; align-items: flex-end; margin-bottom: 1.5rem; background-color: rgba(255,255,255,0.01); border: 1px solid var(--border-color); padding: 1rem;">
+              <div class="form-group" style="margin-bottom:0; flex-grow:1;">
+                <label for="roster-course-select">Select Course to View Roster</label>
+                <select id="roster-course-select" class="form-control">
+                  <option value="">Choose a course...</option>
+                </select>
+              </div>
+              <button class="btn btn-secondary" id="load-roster-btn" style="height: 38px;">Load List</button>
+            </div>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Enrolled At</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="roster-table-body">
+                  <tr>
+                    <td colspan="6" class="list-empty">Select a course and click Load List to see student roster.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div id="global-spinner">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="enrollments.js"></script>
+</body>
+</html>

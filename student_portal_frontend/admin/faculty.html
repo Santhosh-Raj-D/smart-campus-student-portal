@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Faculty - Smart Campus</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <h2>Smart Campus</h2>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item" id="nav-dashboard">Dashboard</a>
+        <a href="students.html" class="menu-item" id="nav-students">Students</a>
+        <a href="faculty.html" class="menu-item active" id="nav-faculty">Faculty</a>
+        <a href="courses.html" class="menu-item" id="nav-courses">Courses</a>
+        <a href="enrollments.html" class="menu-item" id="nav-enrollments">Enrollments</a>
+        <a href="attendance-report.html" class="menu-item" id="nav-attendance">Attendance Report</a>
+        <a href="marks-report.html" class="menu-item" id="nav-marks">Marks Report</a>
+        <a href="notices.html" class="menu-item" id="nav-notices">Notices</a>
+      </div>
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-button">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <div class="top-bar">
+        <div><span class="muted-text">ADMINISTRATIVE PORTAL</span></div>
+        <div id="user-info" class="muted-text">Logged in: --</div>
+      </div>
+
+      <div class="page-content">
+        <div class="action-header">
+          <h1>Faculty Administration</h1>
+          <button class="btn btn-primary" id="add-faculty-btn">Add New Faculty</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Experience</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="faculty-table-body">
+              <tr>
+                <td colspan="8" class="list-empty">Loading faculty list...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container">
+          <div id="pagination-info">Showing page -- of --</div>
+          <div class="pagination-controls">
+            <button class="btn btn-secondary btn-sm" id="prev-page-btn">Previous</button>
+            <button class="btn btn-secondary btn-sm" id="next-page-btn">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Faculty Add/Edit Modal -->
+  <div class="modal" id="faculty-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Faculty</h3>
+        <button class="close-btn" id="close-modal-btn">&times;</button>
+      </div>
+      <form id="faculty-form">
+        <input type="hidden" id="faculty-id">
+
+        <!-- Account Info (For Create Only) -->
+        <div id="account-info-section">
+          <h4 style="font-family: var(--font-sans); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-color); margin-bottom: 1rem;">User Account</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" class="form-control" placeholder="email@campus.com" required>
+              <div class="validation-error" id="err-email"></div>
+            </div>
+            <div class="form-group">
+              <label for="password">Password *</label>
+              <input type="password" id="password" class="form-control" placeholder="Min 6 characters" required>
+              <div class="validation-error" id="err-password"></div>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="font-family: var(--font-sans); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-color); margin-bottom: 1rem; margin-top: 1rem;">Profile Details</h4>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="full_name">Full Name *</label>
+            <input type="text" id="full_name" class="form-control" required>
+            <div class="validation-error" id="err-full_name"></div>
+          </div>
+          <div class="form-group">
+            <label for="faculty_code">Faculty Code *</label>
+            <input type="text" id="faculty_code" class="form-control" placeholder="FACxxx" required>
+            <div class="validation-error" id="err-faculty_code"></div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" class="form-control">
+            <div class="validation-error" id="err-phone"></div>
+          </div>
+          <div class="form-group">
+            <label for="department">Department *</label>
+            <select id="department" class="form-control" required>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Electrical Engineering">Electrical Engineering</option>
+            </select>
+            <div class="validation-error" id="err-department"></div>
+          </div>
+          <div class="form-group">
+            <label for="designation">Designation *</label>
+            <input type="text" id="designation" class="form-control" placeholder="e.g. Professor" required>
+            <div class="validation-error" id="err-designation"></div>
+          </div>
+          <div class="form-group">
+            <label for="qualification">Qualification *</label>
+            <input type="text" id="qualification" class="form-control" placeholder="e.g. Ph.D. in CS" required>
+            <div class="validation-error" id="err-qualification"></div>
+          </div>
+          <div class="form-group">
+            <label for="experience_years">Experience Years *</label>
+            <input type="number" id="experience_years" class="form-control" min="0" required>
+            <div class="validation-error" id="err-experience_years"></div>
+          </div>
+          <div class="form-group">
+            <label for="joining_date">Joining Date *</label>
+            <input type="date" id="joining_date" class="form-control" required>
+            <div class="validation-error" id="err-joining_date"></div>
+          </div>
+          <div class="form-group" id="status-group" style="display:none; grid-column: span 2;">
+            <label for="status">Status</label>
+            <select id="status" class="form-control">
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+            </select>
+            <div class="validation-error" id="err-status"></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-faculty-btn">Save Faculty</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div id="global-spinner">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="faculty.js"></script>
+</body>
+</html>

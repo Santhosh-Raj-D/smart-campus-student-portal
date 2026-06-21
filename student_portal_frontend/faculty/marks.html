@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter Marks - Smart Campus</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <h2>Smart Campus</h2>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item" id="nav-dashboard">Dashboard</a>
+        <a href="my-courses.html" class="menu-item" id="nav-courses">My Courses</a>
+        <a href="attendance.html" class="menu-item" id="nav-attendance">Mark Attendance</a>
+        <a href="marks.html" class="menu-item active" id="nav-marks">Enter Marks</a>
+      </div>
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-button">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <div class="top-bar">
+        <div><span class="muted-text">FACULTY PORTAL</span></div>
+        <div id="user-info" class="muted-text">Logged in: --</div>
+      </div>
+
+      <div class="page-content">
+        <div class="action-header">
+          <h1>Enter Student Grades</h1>
+        </div>
+
+        <!-- Selection Bar -->
+        <div class="filter-bar">
+          <div class="filter-group" style="flex-grow:2;">
+            <label for="course-select">Course *</label>
+            <select id="course-select" class="form-control" required>
+              <option value="">Loading your courses...</option>
+            </select>
+          </div>
+          <div class="filter-group" style="flex-grow:1;">
+            <label for="exam-type">Exam Type *</label>
+            <select id="exam-type" class="form-control" required>
+              <option value="ASSIGNMENT">Assignment</option>
+              <option value="MID">Mid-Sem</option>
+              <option value="LAB">Lab Exam</option>
+              <option value="INTERNAL">Internal Assessment</option>
+              <option value="FINAL">Final Examination</option>
+            </select>
+          </div>
+          <div class="filter-group" style="width: 120px;">
+            <label for="max-marks">Max Marks *</label>
+            <input type="number" id="max-marks" class="form-control" min="1" placeholder="e.g. 50" required>
+          </div>
+          <button class="btn btn-primary" id="load-roster-btn" style="height: 38px;">Load Grading Sheet</button>
+        </div>
+
+        <!-- Grading sheet panel -->
+        <div class="dashboard-panel" id="marks-panel" style="display:none;">
+          <h3 id="sheet-title">Grading Sheet</h3>
+          
+          <div class="table-responsive" style="margin-bottom: 1.5rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Student Name</th>
+                  <th>Department</th>
+                  <th>Obtained Marks *</th>
+                  <th>Remarks / Comments</th>
+                </tr>
+              </thead>
+              <tbody id="marks-table-body"></tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="btn btn-primary" id="save-marks-btn">Save Marks Sheet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div id="global-spinner">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="marks.js"></script>
+</body>
+</html>

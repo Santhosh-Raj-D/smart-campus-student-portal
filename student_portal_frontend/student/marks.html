@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Marks - Smart Campus</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <h2>Smart Campus</h2>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item" id="nav-dashboard">Dashboard</a>
+        <a href="my-courses.html" class="menu-item" id="nav-courses">My Courses</a>
+        <a href="attendance.html" class="menu-item" id="nav-attendance">My Attendance</a>
+        <a href="marks.html" class="menu-item active" id="nav-marks">My Marks</a>
+        <a href="notices.html" class="menu-item" id="nav-notices">Notices</a>
+      </div>
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-button">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <div class="top-bar">
+        <div><span class="muted-text">STUDENT PORTAL</span></div>
+        <div id="user-info" class="muted-text">Logged in: --</div>
+      </div>
+
+      <div class="page-content">
+        <div class="action-header">
+          <h1>My Academic Grades</h1>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Exam Type</th>
+                <th>Max Marks</th>
+                <th>Obtained Marks</th>
+                <th>Grade Percentage</th>
+                <th>Feedback / Remarks</th>
+                <th>Graded By</th>
+                <th>Graded Date</th>
+              </tr>
+            </thead>
+            <tbody id="marks-table-body">
+              <tr>
+                <td colspan="9" class="list-empty">Loading grade records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div id="global-spinner">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="marks.js"></script>
+</body>
+</html>

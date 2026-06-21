@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Report - Smart Campus</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <h2>Smart Campus</h2>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item" id="nav-dashboard">Dashboard</a>
+        <a href="students.html" class="menu-item" id="nav-students">Students</a>
+        <a href="faculty.html" class="menu-item" id="nav-faculty">Faculty</a>
+        <a href="courses.html" class="menu-item" id="nav-courses">Courses</a>
+        <a href="enrollments.html" class="menu-item" id="nav-enrollments">Enrollments</a>
+        <a href="attendance-report.html" class="menu-item active" id="nav-attendance">Attendance Report</a>
+        <a href="marks-report.html" class="menu-item" id="nav-marks">Marks Report</a>
+        <a href="notices.html" class="menu-item" id="nav-notices">Notices</a>
+      </div>
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-button">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <div class="top-bar">
+        <div><span class="muted-text">ADMINISTRATIVE PORTAL</span></div>
+        <div id="user-info" class="muted-text">Logged in: --</div>
+      </div>
+
+      <div class="page-content">
+        <div class="action-header">
+          <h1>Attendance Report</h1>
+        </div>
+
+        <div style="display: flex; gap: 1rem; align-items: flex-end; margin-bottom: 1.5rem; background-color: var(--panel-bg); border: 1px solid var(--border-color); padding: 1.25rem;">
+          <div class="form-group" style="margin-bottom:0; flex-grow:1;">
+            <label for="report-course-select">Select Course</label>
+            <select id="report-course-select" class="form-control">
+              <option value="">Choose a course...</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary" id="load-report-btn" style="height: 38px;">Generate Report</button>
+        </div>
+
+        <!-- Summary Statistics Widget -->
+        <div class="stats-grid" id="report-summary-stats" style="display: none;">
+          <div class="stat-card">
+            <div class="label">Total Sessions Conducted</div>
+            <div class="value" id="stat-sessions">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Class Average Attendance</div>
+            <div class="value" id="stat-class-avg">0%</div>
+          </div>
+        </div>
+
+        <!-- Roster Table -->
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Student Name</th>
+                <th>Total Sessions</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Late</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody id="report-table-body">
+              <tr>
+                <td colspan="7" class="list-empty">Select a course to generate the attendance analysis report.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div id="global-spinner">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="attendance-report.js"></script>
+</body>
+</html>

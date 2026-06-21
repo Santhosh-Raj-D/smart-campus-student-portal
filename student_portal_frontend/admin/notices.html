@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Notices - Smart Campus</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <h2>Smart Campus</h2>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item" id="nav-dashboard">Dashboard</a>
+        <a href="students.html" class="menu-item" id="nav-students">Students</a>
+        <a href="faculty.html" class="menu-item" id="nav-faculty">Faculty</a>
+        <a href="courses.html" class="menu-item" id="nav-courses">Courses</a>
+        <a href="enrollments.html" class="menu-item" id="nav-enrollments">Enrollments</a>
+        <a href="attendance-report.html" class="menu-item" id="nav-attendance">Attendance Report</a>
+        <a href="marks-report.html" class="menu-item" id="nav-marks">Marks Report</a>
+        <a href="notices.html" class="menu-item active" id="nav-notices">Notices</a>
+      </div>
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-button">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <div class="top-bar">
+        <div><span class="muted-text">ADMINISTRATIVE PORTAL</span></div>
+        <div id="user-info" class="muted-text">Logged in: --</div>
+      </div>
+
+      <div class="page-content">
+        <div class="action-header">
+          <h1>Notice Board Administration</h1>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Left Panel: Create Notice -->
+          <div class="dashboard-panel">
+            <h3>Publish Notice</h3>
+            <form id="notice-form">
+              <div class="form-group">
+                <label for="notice-title">Title *</label>
+                <input type="text" id="notice-title" class="form-control" required placeholder="e.g. System Maintenance Notice">
+              </div>
+              <div class="form-group">
+                <label for="notice-audience">Target Audience *</label>
+                <select id="notice-audience" class="form-control" required>
+                  <option value="ALL">Everyone (ALL)</option>
+                  <option value="STUDENTS">Students Only</option>
+                  <option value="FACULTY">Faculty Only</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="notice-content">Notice Content *</label>
+                <textarea id="notice-content" class="form-control" rows="8" required placeholder="Type content here..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Publish Notice</button>
+            </form>
+          </div>
+
+          <!-- Right Panel: Notice Board Feed -->
+          <div class="dashboard-panel">
+            <h3>Published Notices Archive</h3>
+            <ul class="feed-list" id="admin-notices-feed">
+              <li class="feed-item list-empty">Loading published notices...</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div id="global-spinner">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="notices.js"></script>
+</body>
+</html>

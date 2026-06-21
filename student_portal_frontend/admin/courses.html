@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Courses - Smart Campus</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <h2>Smart Campus</h2>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item" id="nav-dashboard">Dashboard</a>
+        <a href="students.html" class="menu-item" id="nav-students">Students</a>
+        <a href="faculty.html" class="menu-item" id="nav-faculty">Faculty</a>
+        <a href="courses.html" class="menu-item active" id="nav-courses">Courses</a>
+        <a href="enrollments.html" class="menu-item" id="nav-enrollments">Enrollments</a>
+        <a href="attendance-report.html" class="menu-item" id="nav-attendance">Attendance Report</a>
+        <a href="marks-report.html" class="menu-item" id="nav-marks">Marks Report</a>
+        <a href="notices.html" class="menu-item" id="nav-notices">Notices</a>
+      </div>
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-button">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <div class="top-bar">
+        <div><span class="muted-text">ADMINISTRATIVE PORTAL</span></div>
+        <div id="user-info" class="muted-text">Logged in: --</div>
+      </div>
+
+      <div class="page-content">
+        <div class="action-header">
+          <h1>Courses Administration</h1>
+          <button class="btn btn-primary" id="add-course-btn">Add New Course</button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="filter-dept">Department</label>
+            <select id="filter-dept">
+              <option value="">All Departments</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Electrical Engineering">Electrical Engineering</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-sem">Semester</label>
+            <select id="filter-sem">
+              <option value="">All Semesters</option>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary" id="apply-filters-btn" style="height: 38px;">Apply</button>
+          <button class="btn btn-secondary" id="clear-filters-btn" style="height: 38px;">Clear</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Course Name</th>
+                <th>Department</th>
+                <th>Semester</th>
+                <th>Credits</th>
+                <th>Total Classes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="courses-table-body">
+              <tr>
+                <td colspan="7" class="list-empty">Loading courses list...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container">
+          <div id="pagination-info">Showing page -- of --</div>
+          <div class="pagination-controls">
+            <button class="btn btn-secondary btn-sm" id="prev-page-btn">Previous</button>
+            <button class="btn btn-secondary btn-sm" id="next-page-btn">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Course Add/Edit Modal -->
+  <div class="modal" id="course-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Course</h3>
+        <button class="close-btn" id="close-modal-btn">&times;</button>
+      </div>
+      <form id="course-form">
+        <input type="hidden" id="course-id">
+
+        <div class="form-group">
+          <label for="course_code">Course Code *</label>
+          <input type="text" id="course_code" class="form-control" placeholder="e.g. CS301" required>
+          <div class="validation-error" id="err-course_code"></div>
+        </div>
+        <div class="form-group">
+          <label for="course_name">Course Name *</label>
+          <input type="text" id="course_name" class="form-control" required>
+          <div class="validation-error" id="err-course_name"></div>
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" class="form-control" rows="3" style="resize:vertical;"></textarea>
+          <div class="validation-error" id="err-description"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="department">Department *</label>
+            <select id="department" class="form-control" required>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Electrical Engineering">Electrical Engineering</option>
+            </select>
+            <div class="validation-error" id="err-department"></div>
+          </div>
+          <div class="form-group">
+            <label for="semester">Semester *</label>
+            <input type="number" id="semester" class="form-control" min="1" max="8" required>
+            <div class="validation-error" id="err-semester"></div>
+          </div>
+          <div class="form-group">
+            <label for="credits">Credits *</label>
+            <input type="number" id="credits" class="form-control" min="1" max="6" required>
+            <div class="validation-error" id="err-credits"></div>
+          </div>
+          <div class="form-group">
+            <label for="total_classes">Total Classes *</label>
+            <input type="number" id="total_classes" class="form-control" min="1" required>
+            <div class="validation-error" id="err-total_classes"></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-course-btn">Save Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assign Faculty Modal -->
+  <div class="modal" id="assign-faculty-modal">
+    <div class="modal-content" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>Assign Faculty</h3>
+        <button class="close-btn" id="close-assign-modal-btn">&times;</button>
+      </div>
+      <form id="assign-faculty-form">
+        <input type="hidden" id="assign-course-id">
+        <div class="form-group">
+          <label>Course Selected</label>
+          <input type="text" id="assign-course-display" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="assign-faculty-select">Select Faculty Member *</label>
+          <select id="assign-faculty-select" class="form-control" required>
+            <option value="">Select a teacher...</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-assign-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Assign Teacher</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div id="global-spinner">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="courses.js"></script>
+</body>
+</html>

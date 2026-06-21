@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mark Attendance - Smart Campus</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <h2>Smart Campus</h2>
+      </div>
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item" id="nav-dashboard">Dashboard</a>
+        <a href="my-courses.html" class="menu-item" id="nav-courses">My Courses</a>
+        <a href="attendance.html" class="menu-item active" id="nav-attendance">Mark Attendance</a>
+        <a href="marks.html" class="menu-item" id="nav-marks">Enter Marks</a>
+      </div>
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-button">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <div class="top-bar">
+        <div><span class="muted-text">FACULTY PORTAL</span></div>
+        <div id="user-info" class="muted-text">Logged in: --</div>
+      </div>
+
+      <div class="page-content">
+        <div class="action-header">
+          <h1>Mark Lecture Attendance</h1>
+        </div>
+
+        <!-- Filter / Loader Selection -->
+        <div class="filter-bar">
+          <div class="filter-group" style="flex-grow:1;">
+            <label for="course-select">Choose Course *</label>
+            <select id="course-select" class="form-control" required>
+              <option value="">Loading your courses...</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="attendance-date">Lecture Date *</label>
+            <input type="date" id="attendance-date" class="form-control" required>
+          </div>
+          <button class="btn btn-primary" id="load-roster-btn" style="height: 38px;">Load Student Roster</button>
+        </div>
+
+        <!-- Attendance Sheet Panel -->
+        <div class="dashboard-panel" id="attendance-panel" style="display:none;">
+          <h3 id="sheet-title">Attendance Sheet</h3>
+          
+          <div class="table-responsive" style="margin-bottom: 1.5rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Student Name</th>
+                  <th>Department</th>
+                  <th>Status Selector</th>
+                </tr>
+              </thead>
+              <tbody id="attendance-table-body"></tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="btn btn-primary" id="save-attendance-btn">Save Attendance Logs</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div id="global-spinner">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="attendance.js"></script>
+</body>
+</html>
